@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protocol '91</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="module" crossorigin src="./assets/index-bpV1-xUa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-e2KItlu6.css">
+</head>
+<body>
+  <div id="app">
+    <!-- MOBILE / TOUCH DEVICE NOTICE (Desktop Only) -->
+    <div id="mobile-block" class="hidden">
+      <div class="mobile-block-inner">
+        <img src="./protocol_91_logo.svg" alt="Protocol '91" class="mobile-game-logo" />
+        <div class="mobile-badge">DESKTOP ERFORDERLICH</div>
+        <h2>Nur für Desktop konzipiert</h2>
+        <p>
+          <strong>Protocol '91</strong> ist ein 3D First-Person Survival Adventure für Maus &amp; Tastatur
+          und wurde ausschließlich für Desktop-Browser (Mac / PC) entwickelt.
+        </p>
+        <p class="mobile-sub">Bitte öffne diese Seite an einem Computer.</p>
+        <a href="https://davjzk.com" target="_blank" rel="noopener noreferrer" class="bo3-btn bo3-btn-primary mobile-link-btn">Mehr auf davjzk.com</a>
+      </div>
+      <img src="./davjzk_logo.png" alt="David Jendreizak" class="mobile-davjzk-logo" />
+    </div>
+
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Subtle cinematic vignette -->
+    <div id="vignette"></div>
+
+    <!-- Smooth Black Fade Curtain -->
+    <div id="fade-curtain"></div>
+
+    <!-- CHECKPOINT REACHED HUD BADGE -->
+    <div id="checkpoint-banner" class="checkpoint-banner hidden">
+      <svg class="checkpoint-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <polygon points="12 2 22 12 12 22 2 12 12 2"></polygon>
+        <polyline points="9 12 11.5 14.5 16 9.5"></polyline>
+      </svg>
+      <div class="checkpoint-text">
+        <span class="checkpoint-title">CHECKPOINT ERREICHT</span>
+        <span id="checkpoint-sub" class="checkpoint-sub">FORTSCHRITT GESPEICHERT</span>
+      </div>
+    </div>
+
+    <!-- CINEMATIC CHAPTER TITLE CARD ("KAPITEL 1") -->
+    <div id="chapter-card" class="hidden">
+      <div class="chapter-stage" id="chapter-stage">
+        <h1 class="chapter-title">KAPITEL 1</h1>
+      </div>
+    </div>
+
+    <!-- CINEMATIC CHAPTER 1 OUTRO ("FORTSETZUNG FOLGT...") -->
+    <div id="chapter-outro" class="chapter-outro hidden">
+      <div class="outro-inner">
+        <div class="outro-kicker">PROTOCOL 91 // KAPITEL 1 ABGESCHLOSSEN</div>
+        <h1 class="outro-title">Fortsetzung folgt...</h1>
+        <div class="outro-line"></div>
+        <div class="outro-hint">KLICKEN ZUM FORTFAHREN</div>
+      </div>
+    </div>
+
+    <!-- CINEMATIC STUDIO SPLASH INTRO -->
+    <div id="intro-splash">
+      <div id="intro-unlock-prompt" class="intro-unlock-prompt hidden">
+        <span>KLICKEN ODER TASTE DRÜCKEN ZUM STARTEN</span>
+      </div>
+      <div class="intro-logo-stage" id="intro-logo-stage">
+        <div class="intro-logo-card">
+          <img src="./davjzk_logo.png" alt="DAVJZK" class="intro-davjzk-img" />
+        </div>
+        <span class="intro-presents">PRESENTS</span>
+      </div>
+      <div id="intro-skip-hint" class="intro-skip-hint hidden">Klicken oder Leertaste zum Überspringen</div>
+    </div>
+
+    <!-- LIVE 3D MAIN TITLE MENU (BO3 Style) -->
+    <div id="title-overlay">
+      <div class="title-scrim"></div>
+
+      <div class="title-content">
+        <img src="./protocol_91_logo.svg" alt="Protocol '91" class="title-game-logo" />
+        <div id="title-loading" class="title-loading">Lade 3D-Szene...</div>
+
+        <nav class="title-nav" aria-label="Hauptmenü">
+          <button id="btn-title-continue" class="bo3-btn bo3-btn-primary hidden" disabled>Fortsetzen</button>
+          <button id="btn-title-start" class="bo3-btn bo3-btn-primary" disabled>Neues Spiel</button>
+          <button id="btn-title-settings" class="bo3-btn">Einstellungen</button>
+          <button id="btn-title-credits" class="bo3-btn">Credits</button>
+          <button id="btn-title-quit" class="bo3-btn">Beenden</button>
+        </nav>
+        <div id="title-quit-hint" class="title-quit-hint"></div>
+      </div>
+
+      <!-- Bottom Left: DAVJZK Label Logo -->
+      <div class="title-logo-wrap">
+        <img src="./davjzk_logo.png" alt="DAVJZK" class="davjzk-logo" />
+      </div>
+
+      <!-- Bottom Right: Version -->
+      <div class="title-version">0.3 ALPHA</div>
+    </div>
+
+    <!-- FULLSCREEN CREDITS SCREEN (BO3 Style) -->
+    <div id="credits-panel" class="bo3-fullscreen hidden">
+      <header class="bo3-topbar">
+        <div class="bo3-topbar-left">
+          <div class="bo3-header-icon"></div>
+          <h1>CREDITS</h1>
+        </div>
+        <span class="bo3-version-corner">0.3 ALPHA</span>
+      </header>
+
+      <main class="bo3-main credits-main">
+        <div class="bo3-list-col">
+          <div class="bo3-info-row"><span>Gamedesign</span><strong>David Jendreizak</strong></div>
+          <div class="bo3-info-row"><span>3D-Welt &amp; Planung</span><strong>David Jendreizak</strong></div>
+          <div class="bo3-info-row"><span>Engine &amp; Rendering</span><strong>Three.js / WebGL2</strong></div>
+          <div class="bo3-info-row"><span>Audio &amp; Sounddesign</span><strong>Web Audio API + Custom Foley</strong></div>
+          <div class="bo3-info-row"><span>Build</span><strong>0.3 ALPHA</strong></div>
+        </div>
+        <div class="bo3-side-col">
+          <div class="bo3-desc-box">
+            <div class="bo3-desc-icon"></div>
+            <div>
+              <h3>PROTOCOL '91</h3>
+              <p>Ein First-Person Survival Adventure by David Jendreizak.</p>
+              <p class="credits-dev-note">Mehr über die Entwicklung auf <a href="https://davjzk.com" target="_blank" rel="noopener noreferrer" class="credits-link">davjzk.com</a></p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bo3-footer">
+        <button id="btn-close-credits" class="bo3-btn bo3-btn-primary bo3-footer-btn">Zurück</button>
+      </footer>
+    </div>
+
+    <!-- Minimal FPS Counter (Top Left) -->
+    <div id="fps-counter" class="fps-pill">
+      <span id="fps-val">60</span> FPS · <span id="fps-ms">16.6 ms</span>
+    </div>
+
+    <!-- Minimal White Crosshair -->
+    <div id="crosshair">
+      <div class="ch-dot"></div>
+    </div>
+
+    <!-- Minimal White Interaction Prompt (Alien: Isolation Style) -->
+    <div id="interact-prompt" class="hidden">
+      <div class="prompt-main">
+        <span id="prompt-key" class="prompt-key-circle">E</span>
+        <span id="prompt-name">BENUTZEN</span>
+      </div>
+      <div id="prompt-actions" class="prompt-actions"></div>
+    </div>
+
+    <!-- Top-Center Notifications (Alien: Isolation Style) -->
+    <div id="toast-container"></div>
+
+    <!-- Minimal White Held Object Controls (Bottom Left, above HP bar) -->
+    <div id="held-hint" class="hidden">
+      <div class="held-title" id="held-title">OBJEKT</div>
+      <div class="held-keys">
+        <span>RMB / R: Drehen</span>
+        <span>Mausrad: Abstand</span>
+        <span>E: Ablegen</span>
+        <span>LMB: Werfen</span>
+        <span id="held-stow-hint">F: Inventar</span>
+      </div>
+    </div>
+
+    <!-- Computer Mode Exit Bar (Top Center) -->
+    <div id="computer-bar" class="hidden">
+      <span>IBTE TERMINAL AKTIV</span>
+      <button id="btn-exit-computer" class="bo3-btn bo3-btn-sm">Aufstehen (ESC)</button>
+    </div>
+
+    <!-- Minimal White In-Game HUD (Bottom Left — Alien: Isolation Style) -->
+    <div id="pixel-hud">
+      <div class="hud-top-line">
+        <span id="pixel-stance" class="hud-stance">STAND</span>
+        <span class="hud-tab-hint">TAB MENÜ</span>
+      </div>
+      <div class="hud-hp-row">
+        <span class="hud-plus">+</span>
+        <div class="hud-hp-track">
+          <div class="hud-hp-fill" id="hud-hp-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Minimal White Weapon & Ammo HUD (Bottom Right — visible once PX-91 Pistol acquired) -->
+    <div id="weapon-hud" class="hidden">
+      <div class="weapon-hud-top">
+        <span id="weapon-hud-name" class="weapon-hud-name">PX-91 KINETIC</span>
+        <span id="weapon-hud-status" class="weapon-hud-status">AKTIV</span>
+      </div>
+      <div class="weapon-hud-ammo-row">
+        <span id="weapon-hud-mag" class="weapon-hud-mag">12</span>
+        <span class="weapon-hud-sep">/</span>
+        <span id="weapon-hud-res" class="weapon-hud-res">12</span>
+      </div>
+      <div class="weapon-hud-hints">
+        <span>1 HÄNDE/WAFFE</span>
+        <span>LMB FEUER</span>
+        <span>RMB ZIELEN</span>
+        <span>R LADEN</span>
+      </div>
+    </div>
+
+    <!-- TAB HEXAGONAL RING-MENÜ (BO3 Cybercore Wheel Style) -->
+    <div id="radial-overlay" class="hidden">
+      <div class="radial-wheel">
+        <div class="radial-ring-bg"></div>
+        <div class="radial-center">
+          <div id="radial-center-title" class="radial-center-title">INVENTAR</div>
+          <div class="radial-dots"></div>
+          <div id="radial-center-desc" class="radial-center-desc">Gesammelte Gegenstände, Vorräte und Werkzeug verwalten.</div>
+        </div>
+
+        <!-- 6 Hexagonal Slots around the ring -->
+        <button class="radial-hex hex-1 active" data-action="inventory" data-title="INVENTAR" data-desc="Gesammelte Gegenstände, Vorräte und Werkzeug verwalten.">
+          <div class="hex-inner">
+            <div class="hex-icon-placeholder"></div>
+            <span class="hex-label">Inventar</span>
+          </div>
+        </button>
+
+        <button class="radial-hex hex-2" data-action="notes" data-title="NOTIZEN" data-desc="Gefundene Hinweise, Codes und Bunker-Aufzeichnungen lesen.">
+          <div class="hex-inner">
+            <div class="hex-icon-placeholder"></div>
+            <span class="hex-label">Notizen</span>
+          </div>
+        </button>
+
+        <button class="radial-hex hex-3" data-action="objectives" data-title="AUFGABEN" data-desc="Aktuelles Einsatzziel im Sektor 09 anzeigen.">
+          <div class="hex-inner">
+            <div class="hex-icon-placeholder"></div>
+            <span class="hex-label">Aufgaben</span>
+          </div>
+        </button>
+
+        <button class="radial-hex hex-4" data-action="settings" data-title="EINSTELLUNGEN" data-desc="Grafik, Audio, Sichtfeld und Steuerung anpassen.">
+          <div class="hex-inner">
+            <div class="hex-icon-placeholder"></div>
+            <span class="hex-label">Optionen</span>
+          </div>
+        </button>
+
+        <button class="radial-hex hex-5" data-action="radio" data-title="FUNKGERÄT" data-desc="Militärfunkgerät NF-34 ein- oder ausschalten.">
+          <div class="hex-inner">
+            <div class="hex-icon-placeholder"></div>
+            <span class="hex-label">Funk</span>
+          </div>
+        </button>
+
+        <button class="radial-hex hex-6" data-action="map" data-title="KARTE" data-desc="Übersicht der bekannten Bereiche in Sektor 09.">
+          <div class="hex-inner">
+            <div class="hex-icon-placeholder"></div>
+            <span class="hex-label">Karte</span>
+          </div>
+        </button>
+      </div>
+      <div class="radial-footer-hint">KLICK: Auswählen &nbsp;&nbsp;·&nbsp;&nbsp; TAB / ESC: Schließen</div>
+    </div>
+
+    <!-- FULLSCREEN INVENTORY SCREEN (BO3 Scorestreaks Grid Style) -->
+    <div id="inventory-overlay" class="bo3-fullscreen hidden">
+      <header class="bo3-topbar">
+        <div class="bo3-topbar-left">
+          <div class="bo3-header-icon"></div>
+          <h1>INVENTAR</h1>
+        </div>
+        <div class="bo3-topbar-stats">
+          <span>TRAGLAST <strong id="inv-weight-display">0.0 / 25.0 KG</strong></span>
+          <span>GESUNDHEIT <strong id="inv-hp-display">85%</strong></span>
+        </div>
+      </header>
+
+      <div class="bo3-subtabs">
+        <button class="filter-chip active" data-filter="all">Alle</button>
+        <button class="filter-chip" data-filter="food">Vorräte & Medizin</button>
+        <button class="filter-chip" data-filter="tool">Werkzeug</button>
+        <button class="filter-chip" data-filter="tech">Elektronik & Akten</button>
+      </div>
+
+      <main class="bo3-main inv-main">
+        <div id="inv-grid" class="inv-grid"></div>
+        <aside id="inv-detail" class="inv-detail-panel"></aside>
+      </main>
+
+      <footer class="bo3-footer">
+        <div class="bo3-key-hints">
+          <span>KLICK Auswählen</span>
+          <span>ESC / I Zurück</span>
+          <span>TAB Ring-Menü</span>
+        </div>
+        <button id="btn-close-inventory" class="bo3-btn bo3-btn-primary bo3-footer-btn">Schließen</button>
+      </footer>
+    </div>
+
+    <!-- FULLSCREEN NOTES SCREEN (BO3 Style — opened from TAB Ring-Menü) -->
+    <div id="notes-overlay" class="bo3-fullscreen hidden">
+      <header class="bo3-topbar">
+        <div class="bo3-topbar-left">
+          <div class="bo3-header-icon"></div>
+          <h1>NOTIZEN</h1>
+        </div>
+        <span class="bo3-version-corner">0.3 ALPHA</span>
+      </header>
+
+      <main class="bo3-main notes-main">
+        <div id="notes-list" class="bo3-list-col"></div>
+        <aside id="notes-detail" class="bo3-side-col notes-detail-panel"></aside>
+      </main>
+
+      <footer class="bo3-footer">
+        <div class="bo3-key-hints">
+          <span>KLICK Lesen</span>
+          <span>ESC Zurück</span>
+          <span>TAB Ring-Menü</span>
+        </div>
+        <button id="btn-close-notes" class="bo3-btn bo3-btn-primary bo3-footer-btn">Schließen</button>
+      </footer>
+    </div>
+
+    <!-- FULLSCREEN ESC PAUSE / SETTINGS / QUIT MENU (BO3 Style) -->
+    <div id="menu-overlay" class="bo3-fullscreen hidden">
+      <header class="bo3-topbar">
+        <div class="bo3-topbar-left">
+          <div class="bo3-header-icon"></div>
+          <h1>MENÜ</h1>
+        </div>
+        <nav class="menu-tabs" role="tablist">
+          <button class="menu-tab active" data-tab="info">INFO</button>
+          <button class="menu-tab" data-tab="settings">EINSTELLUNGEN</button>
+          <button class="menu-tab" data-tab="quit">BEENDEN</button>
+        </nav>
+        <span class="bo3-version-corner">0.3 ALPHA</span>
+      </header>
+
+      <!-- TAB 1: INFO -->
+      <main id="menu-panel-info" class="bo3-main menu-tab-panel">
+        <div class="bo3-list-col">
+          <button id="btn-play" class="bo3-btn bo3-btn-primary">Bunker betreten</button>
+          <button id="btn-return-title" class="bo3-btn">Speichern &amp; zum Hauptmenü</button>
+          <button id="btn-test-dmg" class="bo3-btn hidden">Test: -15 HP Schaden</button>
+          <div id="loading-status" class="loading-status">Lade 3D-Szene...</div>
+
+          <div class="controls-list">
+            <div class="bo3-info-row"><span>W A S D</span><strong>Bewegen</strong></div>
+            <div class="bo3-info-row"><span>Leertaste</span><strong>Springen</strong></div>
+            <div class="bo3-info-row"><span>C / Strg</span><strong>Ducken</strong></div>
+            <div class="bo3-info-row"><span>E</span><strong>Aufheben / Benutzen</strong></div>
+            <div class="bo3-info-row"><span>1 / 2 / Q</span><strong>PX-91 Pistole / GX-91 Grav-Gun / Wegstecken</strong></div>
+            <div class="bo3-info-row"><span>LMB / RMB</span><strong>Feuern oder Grav-Heben / Zielen oder Grav-Schubsen</strong></div>
+            <div class="bo3-info-row"><span>R</span><strong>Nachladen / Objekt drehen</strong></div>
+            <div class="bo3-info-row"><span>F</span><strong>Ins Inventar legen</strong></div>
+            <div class="bo3-info-row"><span>TAB</span><strong>Ring-Menü öffnen</strong></div>
+            <div class="bo3-info-row"><span>I</span><strong>Inventar direkt öffnen</strong></div>
+          </div>
+        </div>
+
+        <div class="bo3-side-col">
+          <div class="bo3-desc-box">
+            <div class="bo3-desc-icon"></div>
+            <div>
+              <h3>PROTOCOL '91</h3>
+              <p>Erkunde den unterirdischen Schutzbunker, sichere Vorräte und Werkzeug und entschlüssele den Zugang zu den tieferen Sektoren.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- TAB 2: EINSTELLUNGEN (Exact BO3 2-Column Split Row + Right Description Style) -->
+      <main id="menu-panel-settings" class="bo3-main menu-tab-panel hidden">
+        <div class="bo3-settings-col">
+          <div class="bo3-setting-row" data-title="Grafik-Auflösung" data-desc="Skaliert die 3D-Render-Auflösung und Grafik-Presets für flüssige Bildraten.">
+            <div class="bo3-set-label">Grafik-Qualität</div>
+            <div class="bo3-set-value seg-group" id="set-quality">
+              <button class="seg-btn" data-val="low">Niedrig</button>
+              <button class="seg-btn active" data-val="medium">Mittel</button>
+              <button class="seg-btn" data-val="high">Hoch</button>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Tone Mapping" data-desc="Steuert Kontrast und Lichter-Rolloff: AgX (Standard, identisch zu Blender 5), ACESFilmic (kontraststark) oder Neutral (farbtreu).">
+            <div class="bo3-set-label">Tone Mapping</div>
+            <div class="bo3-set-value seg-group" id="set-tonemapping">
+              <button class="seg-btn active" data-val="AgX">AgX</button>
+              <button class="seg-btn" data-val="ACESFilmic">ACES</button>
+              <button class="seg-btn" data-val="Neutral">Neutral</button>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Belichtung (Exposure)" data-desc="Feintuning der Gesamthelligkeit nach dem Tone Mapping.">
+            <div class="bo3-set-label">Belichtung</div>
+            <div class="bo3-set-value bo3-range-wrap">
+              <input type="range" id="set-exposure" min="65" max="145" value="104" class="setting-range" />
+              <span id="set-exposure-val" class="range-val">1.04</span>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="PBR Physical Materialien" data-desc="Aktiviert MeshPhysicalMaterial (Clearcoat-Lack, Glas-IOR, feuchter Hangarboden & Anisotropy) für A/B-Vergleiche.">
+            <div class="bo3-set-label">PBR Physical (Clearcoat / Glas)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-physical" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Atmosphären-Nebel (Fog)" data-desc="Zonenabhängige Tiefen-Atmosphäre im Bunker, Schacht und Container-Hangar.">
+            <div class="bo3-set-label">Atmosphären-Nebel (Fog)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-fog" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Post-Processing Pipeline" data-desc="Aktiviert EffectComposer mit 4x MSAA, HDR-Bloom, Filmic Color Grading & Vignette (A/B-Schalter).">
+            <div class="bo3-set-label">Post-Processing (HDR)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-postfx" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Selektiver HDR-Bloom" data-desc="Lässt LED-Leisten, Pistolen-Kühlrippen, Mündungsfeuer, Funken & Hangar-Skylights realistisch überstrahlen.">
+            <div class="bo3-set-label">Bloom (Leuchteffekte)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-bloom" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Ambient Occlusion (GTAO)" data-desc="Echtzeit-Kontaktschatten in Raumecken, unter Möbeln und Containern (Standard auf Hoch, optional auf Mittel).">
+            <div class="bo3-set-label">Ambient Occlusion (GTAO)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-ao" />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Volumetrisches Licht (Godrays)" data-desc="Sanfte, blickwinkelabhängige Lichtschächte im Aufzugschacht, unter den Hangar-Oberlichtern und am Ausgangsportal.">
+            <div class="bo3-set-label">Volumetrisches Licht (Godrays)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-godrays" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Staubpartikel & Lüftungsdampf" data-desc="GPU-animierte schwebende Staubpartikel und feine Rauch-/Dampfschwaden an defekten Türen und Lüftungen.">
+            <div class="bo3-set-label">Staub &amp; Dampf (Partikel)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-dust" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Taktisches Rim-Light (Shader)" data-desc="Dezenter Fresnel-Konturschimmer (Custom ShaderMaterial) auf anvisierten interaktiven Objekten.">
+            <div class="bo3-set-label">Taktisches Rim-Light</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-rim" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Zonen-Occlusion (Culling)" data-desc="Blendet komplett verdeckte Etagen (z. B. Floor -3 Hangar unter Beton) automatisch aus — spart bis zu 50 % Draw Calls.">
+            <div class="bo3-set-label">Zonen-Occlusion (Culling)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-occlusion" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Adaptive Qualität (Auto-60 FPS)" data-desc="Reduziert bei anhaltendem FPS-Einbruch automatisch Render-Auflösung (DPR) bzw. GTAO/Godrays und stellt sie bei Reserve wieder her.">
+            <div class="bo3-set-label">Adaptive Qualität (Auto-60 FPS)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-adaptive" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Kamera-Dynamik" data-desc="Subtile FPS-Bewegung: sanfte Seitenneigung beim Strafen, leichtes Sprint-FOV, Lande-Federung und minimales Atmen.">
+            <div class="bo3-set-label">Kamera-Dynamik (Tilt / Sprint-FOV)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-cam-motion" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Cycles Lightmaps (GI)" data-desc="Gebackenes indirektes Licht, weiche Flächenlicht-Schatten und Raumecken-AO aus Blender Cycles (0 ms Zusatzkosten).">
+            <div class="bo3-set-label">Cycles Lightmaps (GI)</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-lightmaps" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Surface-Storytelling &amp; Roughness" data-desc="Schmutzränder, Ölflecken, Warn-Stencils und weltweite PBR-Roughness-Variation (trockener Staub vs. abgenutzter Glanz).">
+            <div class="bo3-set-label">Surface-Details &amp; Roughness</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-surface-details" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Dynamische Schatten" data-desc="Schaltet Echtzeit-Schatten im Bunker ein oder aus.">
+            <div class="bo3-set-label">Dynamische Schatten</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-shadows" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="FPS-Anzeige" data-desc="Zeigt die aktuelle Bildrate und Framezeit oben links im Spiel.">
+            <div class="bo3-set-label">FPS-Anzeige</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-fps" checked />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Sichtfeld (FOV)" data-desc="Passt das horizontale Sichtfeld der Kamera an.">
+            <div class="bo3-set-label">Sichtfeld (FOV)</div>
+            <div class="bo3-set-value bo3-range-wrap">
+              <input type="range" id="set-fov" min="55" max="95" value="68" class="setting-range" />
+              <span id="set-fov-val" class="range-val">68°</span>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Maus-Empfindlichkeit" data-desc="Steuert die Drehgeschwindigkeit der Kamera.">
+            <div class="bo3-set-label">Maus-Empfindlichkeit</div>
+            <div class="bo3-set-value bo3-range-wrap">
+              <input type="range" id="set-sens" min="40" max="200" value="100" class="setting-range" />
+              <span id="set-sens-val" class="range-val">1.0x</span>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Master-Lautstärke" data-desc="Regelt die Gesamtlautstärke für Musik und Effekte.">
+            <div class="bo3-set-label">Master-Lautstärke</div>
+            <div class="bo3-set-value bo3-range-wrap">
+              <input type="range" id="set-vol" min="0" max="100" value="72" class="setting-range" />
+              <span id="set-vol-val" class="range-val">72%</span>
+            </div>
+          </div>
+
+          <div class="bo3-setting-row" data-title="Vollbildmodus" data-desc="Wechselt zwischen Fenster- und Vollbildansicht.">
+            <div class="bo3-set-label">Vollbildmodus</div>
+            <button id="btn-fullscreen" class="bo3-set-value bo3-set-action">Umschalten</button>
+          </div>
+        </div>
+
+        <div class="bo3-side-col">
+          <div class="bo3-desc-box">
+            <div class="bo3-desc-icon"></div>
+            <div>
+              <h3 id="settings-desc-title">Einstellungen</h3>
+              <p id="settings-desc-body">Fahre über eine Option, um Details anzuzeigen.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- TAB 3: BEENDEN -->
+      <main id="menu-panel-quit" class="bo3-main menu-tab-panel hidden">
+        <div class="bo3-list-col">
+          <button id="btn-confirm-quit" class="bo3-btn bo3-btn-primary">Tab schließen & Beenden</button>
+          <button id="btn-cancel-quit" class="bo3-btn">Abbrechen</button>
+          <div id="quit-hint" class="loading-status"></div>
+        </div>
+        <div class="bo3-side-col">
+          <div class="bo3-desc-box">
+            <div class="bo3-desc-icon"></div>
+            <div>
+              <h3>Spiel beenden</h3>
+              <p>Der Browser-Tab wird geschlossen. Nicht gespeicherter Fortschritt geht verloren.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="bo3-footer">
+        <div class="bo3-key-hints">
+          <span>KLICK Auswählen</span>
+          <span>ESC Zurück</span>
+        </div>
+        <button id="btn-settings-resume" class="bo3-btn bo3-btn-primary bo3-footer-btn">Zurück ins Spiel</button>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>
