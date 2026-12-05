@@ -1,6 +1,6 @@
 # Protocol '91 (Chapter 1)
 
-A free, open-source 3D first-person survival and puzzle game built with Three.js, Vite, and Blender. Runs directly in your desktop browser with no engine exports or downloads required.
+An open-source 3D first-person survival and puzzle game built with Three.js, Vite, and Blender. Runs directly in your desktop browser with no engine exports or downloads required.
 
 **Play online:** https://protocol91.davjzk.com
 
