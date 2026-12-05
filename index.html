@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
-  <script type="module" crossorigin src="./assets/index-bpV1-xUa.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-e2KItlu6.css">
+  <script type="module" crossorigin src="./assets/index-Bx9_WONz.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DpqScDN8.css">
 </head>
 <body>
   <div id="app">
@@ -23,9 +23,12 @@
           und wurde ausschließlich für Desktop-Browser (Mac / PC) entwickelt.
         </p>
         <p class="mobile-sub">Bitte öffne diese Seite an einem Computer.</p>
-        <a href="https://davjzk.com" target="_blank" rel="noopener noreferrer" class="bo3-btn bo3-btn-primary mobile-link-btn">Mehr auf davjzk.com</a>
+        <a href="https://github.com/davidjendreizak" target="_blank" rel="noopener noreferrer" class="bo3-btn bo3-btn-primary mobile-link-btn">
+          <img src="./GitHub_Invertocat_White_Clearspace.svg" alt="GitHub" class="github-icon github-icon-sm" />
+          <span>GitHub Profil</span>
+        </a>
       </div>
-      <img src="./davjzk_logo.png" alt="David Jendreizak" class="mobile-davjzk-logo" />
+      <div class="mobile-credit-text">Ein Spiel von David Jendreizak</div>
     </div>
 
     <canvas id="game-canvas"></canvas>
@@ -55,13 +58,11 @@
       </div>
     </div>
 
-    <!-- CINEMATIC CHAPTER 1 OUTRO ("FORTSETZUNG FOLGT...") -->
+    <!-- CINEMATIC CHAPTER 1 OUTRO ("FORTSETZUNG FOLGT ...") -->
     <div id="chapter-outro" class="chapter-outro hidden">
       <div class="outro-inner">
-        <div class="outro-kicker">PROTOCOL 91 // KAPITEL 1 ABGESCHLOSSEN</div>
-        <h1 class="outro-title">Fortsetzung folgt...</h1>
-        <div class="outro-line"></div>
-        <div class="outro-hint">KLICKEN ZUM FORTFAHREN</div>
+        <h1 class="outro-title">Fortsetzung folgt ...</h1>
+        <div class="outro-hint">Klicken um fortzufahren</div>
       </div>
     </div>
 
@@ -71,10 +72,7 @@
         <span>KLICKEN ODER TASTE DRÜCKEN ZUM STARTEN</span>
       </div>
       <div class="intro-logo-stage" id="intro-logo-stage">
-        <div class="intro-logo-card">
-          <img src="./davjzk_logo.png" alt="DAVJZK" class="intro-davjzk-img" />
-        </div>
-        <span class="intro-presents">PRESENTS</span>
+        <div class="intro-made-by">EIN SPIEL VON DAVID JENDREIZAK</div>
       </div>
       <div id="intro-skip-hint" class="intro-skip-hint hidden">Klicken oder Leertaste zum Überspringen</div>
     </div>
@@ -97,23 +95,25 @@
         <div id="title-quit-hint" class="title-quit-hint"></div>
       </div>
 
-      <!-- Bottom Left: DAVJZK Label Logo -->
+      <!-- Bottom Left: Author Credit + GitHub Link -->
       <div class="title-logo-wrap">
-        <img src="./davjzk_logo.png" alt="DAVJZK" class="davjzk-logo" />
+        <a href="https://github.com/davidjendreizak" target="_blank" rel="noopener noreferrer" class="title-credit-link" title="GitHub: davidjendreizak">
+          <img src="./GitHub_Invertocat_White_Clearspace.svg" alt="GitHub" class="github-icon" />
+          <span>Ein Spiel von David Jendreizak</span>
+        </a>
       </div>
 
       <!-- Bottom Right: Version -->
-      <div class="title-version">0.3 ALPHA</div>
+      <div class="title-version">0.3.1 ALPHA</div>
     </div>
 
     <!-- FULLSCREEN CREDITS SCREEN (BO3 Style) -->
     <div id="credits-panel" class="bo3-fullscreen hidden">
       <header class="bo3-topbar">
         <div class="bo3-topbar-left">
-          <div class="bo3-header-icon"></div>
           <h1>CREDITS</h1>
         </div>
-        <span class="bo3-version-corner">0.3 ALPHA</span>
+        <span class="bo3-version-corner">0.3.1 ALPHA</span>
       </header>
 
       <main class="bo3-main credits-main">
@@ -122,15 +122,53 @@
           <div class="bo3-info-row"><span>3D-Welt &amp; Planung</span><strong>David Jendreizak</strong></div>
           <div class="bo3-info-row"><span>Engine &amp; Rendering</span><strong>Three.js / WebGL2</strong></div>
           <div class="bo3-info-row"><span>Audio &amp; Sounddesign</span><strong>Web Audio API + Custom Foley</strong></div>
-          <div class="bo3-info-row"><span>Build</span><strong>0.3 ALPHA</strong></div>
+          <div class="bo3-info-row"><span>Build</span><strong>0.3.1 ALPHA</strong></div>
+
+          <h2 class="credits-section-heading">3D-Modelle</h2>
+          <div class="bo3-info-row">
+            <span>Worker Robot</span>
+            <a href="https://blendswap.com/profile/1315267" target="_blank" rel="noopener noreferrer" class="credits-link">aniketsidhu (BlendSwap)</a>
+          </div>
+
+          <h2 class="credits-section-heading">Sounds (Freesound)</h2>
+          <div class="credits-sounds-list">
+            <div class="credits-sound-row"><span>GAME_ALARM_1</span><a href="https://freesound.org/people/Rvgerxini/sounds/610115/" target="_blank" rel="noopener noreferrer" class="credits-link">Rvgerxini</a></div>
+            <div class="credits-sound-row"><span>GAME_ALARM_2</span><a href="https://freesound.org/people/TommasoMotteran/sounds/859449/" target="_blank" rel="noopener noreferrer" class="credits-link">TommasoMotteran</a></div>
+            <div class="credits-sound-row"><span>GAME_AMBIENCE_1</span><a href="https://freesound.org/people/db3005/sounds/686237/" target="_blank" rel="noopener noreferrer" class="credits-link">db3005</a></div>
+            <div class="credits-sound-row"><span>GAME_AMBIENCE_2</span><a href="https://freesound.org/people/Nox_Sound/sounds/817225/" target="_blank" rel="noopener noreferrer" class="credits-link">Nox_Sound</a></div>
+            <div class="credits-sound-row"><span>GAME_CLOSED_DOOR_OPENED</span><a href="https://freesound.org/people/AudioPapkin/sounds/813080/" target="_blank" rel="noopener noreferrer" class="credits-link">AudioPapkin</a></div>
+            <div class="credits-sound-row"><span>GAME_LIFT_MOVING_1</span><a href="https://freesound.org/people/AudioPapkin/sounds/813073/" target="_blank" rel="noopener noreferrer" class="credits-link">AudioPapkin</a></div>
+            <div class="credits-sound-row"><span>GAME_RADIO_SIGNAL_1</span><a href="https://freesound.org/people/dotY21/sounds/317485/" target="_blank" rel="noopener noreferrer" class="credits-link">dotY21</a></div>
+            <div class="credits-sound-row"><span>GAME_COMPUTER_1</span><a href="https://freesound.org/people/Sky_Motion/sounds/511418/" target="_blank" rel="noopener noreferrer" class="credits-link">Sky_Motion</a></div>
+            <div class="credits-sound-row"><span>GAME_END_CHAPTER</span><a href="https://freesound.org/people/phantastonia/sounds/320944/" target="_blank" rel="noopener noreferrer" class="credits-link">phantastonia</a></div>
+            <div class="credits-sound-row"><span>GAME_MENU_CLICK</span><a href="https://freesound.org/people/SignatureSoundsOrg/sounds/881019/" target="_blank" rel="noopener noreferrer" class="credits-link">SignatureSoundsOrg</a></div>
+            <div class="credits-sound-row"><span>GAME_COMPUTER_CLOSE</span><a href="https://freesound.org/people/Jofae/sounds/367997/" target="_blank" rel="noopener noreferrer" class="credits-link">Jofae</a></div>
+            <div class="credits-sound-row"><span>GAME_CONTAINER_ROOM</span><a href="https://freesound.org/people/Zeraora/sounds/788161/" target="_blank" rel="noopener noreferrer" class="credits-link">Zeraora</a></div>
+            <div class="credits-sound-row"><span>GAME_DOOR_2</span><a href="https://freesound.org/people/H2x/sounds/415546/" target="_blank" rel="noopener noreferrer" class="credits-link">H2x</a></div>
+            <div class="credits-sound-row"><span>GAME_DOOR_1</span><a href="https://freesound.org/people/LilMati/sounds/523763/" target="_blank" rel="noopener noreferrer" class="credits-link">LilMati</a></div>
+            <div class="credits-sound-row"><span>GAME_DOOR_LOCKED_1</span><a href="https://freesound.org/people/SkySpeira/sounds/715226/" target="_blank" rel="noopener noreferrer" class="credits-link">SkySpeira</a></div>
+            <div class="credits-sound-row"><span>GAME_DOOR_LOCKED_2</span><a href="https://freesound.org/people/SkySpeira/sounds/715226/" target="_blank" rel="noopener noreferrer" class="credits-link">SkySpeira</a></div>
+            <div class="credits-sound-row"><span>GAME_GRAV_GUN_1 &amp; GAME_GRAV_GUN_2</span><a href="https://freesound.org/people/Funky_Audio/sounds/705494/" target="_blank" rel="noopener noreferrer" class="credits-link">Funky_Audio</a></div>
+            <div class="credits-sound-row"><span>GAME_SLIDE_DOOR_1</span><a href="https://freesound.org/people/alexo400/sounds/543404/" target="_blank" rel="noopener noreferrer" class="credits-link">alexo400</a></div>
+            <div class="credits-sound-row"><span>GAME_INTRO</span><a href="https://freesound.org/people/Mystic_04/sounds/725963/" target="_blank" rel="noopener noreferrer" class="credits-link">Mystic_04</a></div>
+            <div class="credits-sound-row"><span>GAME_MENU_THEME</span><a href="https://freesound.org/people/cabled_mess/sounds/345591/" target="_blank" rel="noopener noreferrer" class="credits-link">cabled_mess</a></div>
+            <div class="credits-sound-row"><span>ELEVATOR_METAL_FALL</span><a href="https://freesound.org/people/profoundsounds/sounds/686282/" target="_blank" rel="noopener noreferrer" class="credits-link">profoundsounds</a></div>
+            <div class="credits-sound-row"><span>DOOR NEU (DOOR 2)</span><a href="https://freesound.org/people/Paul368/sounds/264063/" target="_blank" rel="noopener noreferrer" class="credits-link">Paul368</a></div>
+            <div class="credits-sound-row"><span>GUN SHOOT NEU</span><a href="https://freesound.org/people/hyperix6/sounds/676588/" target="_blank" rel="noopener noreferrer" class="credits-link">hyperix6</a></div>
+            <div class="credits-sound-row"><span>EQUIP_ITEM</span><a href="https://freesound.org/people/jackolous/sounds/645778/" target="_blank" rel="noopener noreferrer" class="credits-link">jackolous</a></div>
+          </div>
         </div>
         <div class="bo3-side-col">
           <div class="bo3-desc-box">
-            <div class="bo3-desc-icon"></div>
             <div>
               <h3>PROTOCOL '91</h3>
               <p>Ein First-Person Survival Adventure by David Jendreizak.</p>
-              <p class="credits-dev-note">Mehr über die Entwicklung auf <a href="https://davjzk.com" target="_blank" rel="noopener noreferrer" class="credits-link">davjzk.com</a></p>
+              <p class="credits-dev-note">
+                <a href="https://github.com/davidjendreizak" target="_blank" rel="noopener noreferrer" class="credits-github-link">
+                  <img src="./GitHub_Invertocat_White_Clearspace.svg" alt="GitHub" class="github-icon github-icon-sm" />
+                  <span>github.com/davidjendreizak</span>
+                </a>
+              </p>
             </div>
           </div>
         </div>
@@ -227,42 +265,36 @@
         <!-- 6 Hexagonal Slots around the ring -->
         <button class="radial-hex hex-1 active" data-action="inventory" data-title="INVENTAR" data-desc="Gesammelte Gegenstände, Vorräte und Werkzeug verwalten.">
           <div class="hex-inner">
-            <div class="hex-icon-placeholder"></div>
             <span class="hex-label">Inventar</span>
           </div>
         </button>
 
         <button class="radial-hex hex-2" data-action="notes" data-title="NOTIZEN" data-desc="Gefundene Hinweise, Codes und Bunker-Aufzeichnungen lesen.">
           <div class="hex-inner">
-            <div class="hex-icon-placeholder"></div>
             <span class="hex-label">Notizen</span>
           </div>
         </button>
 
         <button class="radial-hex hex-3" data-action="objectives" data-title="AUFGABEN" data-desc="Aktuelles Einsatzziel im Sektor 09 anzeigen.">
           <div class="hex-inner">
-            <div class="hex-icon-placeholder"></div>
             <span class="hex-label">Aufgaben</span>
           </div>
         </button>
 
         <button class="radial-hex hex-4" data-action="settings" data-title="EINSTELLUNGEN" data-desc="Grafik, Audio, Sichtfeld und Steuerung anpassen.">
           <div class="hex-inner">
-            <div class="hex-icon-placeholder"></div>
             <span class="hex-label">Optionen</span>
           </div>
         </button>
 
         <button class="radial-hex hex-5" data-action="radio" data-title="FUNKGERÄT" data-desc="Militärfunkgerät NF-34 ein- oder ausschalten.">
           <div class="hex-inner">
-            <div class="hex-icon-placeholder"></div>
             <span class="hex-label">Funk</span>
           </div>
         </button>
 
         <button class="radial-hex hex-6" data-action="map" data-title="KARTE" data-desc="Übersicht der bekannten Bereiche in Sektor 09.">
           <div class="hex-inner">
-            <div class="hex-icon-placeholder"></div>
             <span class="hex-label">Karte</span>
           </div>
         </button>
@@ -274,7 +306,6 @@
     <div id="inventory-overlay" class="bo3-fullscreen hidden">
       <header class="bo3-topbar">
         <div class="bo3-topbar-left">
-          <div class="bo3-header-icon"></div>
           <h1>INVENTAR</h1>
         </div>
         <div class="bo3-topbar-stats">
@@ -309,10 +340,9 @@
     <div id="notes-overlay" class="bo3-fullscreen hidden">
       <header class="bo3-topbar">
         <div class="bo3-topbar-left">
-          <div class="bo3-header-icon"></div>
           <h1>NOTIZEN</h1>
         </div>
-        <span class="bo3-version-corner">0.3 ALPHA</span>
+        <span class="bo3-version-corner">0.3.1 ALPHA</span>
       </header>
 
       <main class="bo3-main notes-main">
@@ -334,7 +364,6 @@
     <div id="menu-overlay" class="bo3-fullscreen hidden">
       <header class="bo3-topbar">
         <div class="bo3-topbar-left">
-          <div class="bo3-header-icon"></div>
           <h1>MENÜ</h1>
         </div>
         <nav class="menu-tabs" role="tablist">
@@ -342,7 +371,7 @@
           <button class="menu-tab" data-tab="settings">EINSTELLUNGEN</button>
           <button class="menu-tab" data-tab="quit">BEENDEN</button>
         </nav>
-        <span class="bo3-version-corner">0.3 ALPHA</span>
+        <span class="bo3-version-corner">0.3.1 ALPHA</span>
       </header>
 
       <!-- TAB 1: INFO -->
@@ -350,7 +379,6 @@
         <div class="bo3-list-col">
           <button id="btn-play" class="bo3-btn bo3-btn-primary">Bunker betreten</button>
           <button id="btn-return-title" class="bo3-btn">Speichern &amp; zum Hauptmenü</button>
-          <button id="btn-test-dmg" class="bo3-btn hidden">Test: -15 HP Schaden</button>
           <div id="loading-status" class="loading-status">Lade 3D-Szene...</div>
 
           <div class="controls-list">
@@ -369,7 +397,6 @@
 
         <div class="bo3-side-col">
           <div class="bo3-desc-box">
-            <div class="bo3-desc-icon"></div>
             <div>
               <h3>PROTOCOL '91</h3>
               <p>Erkunde den unterirdischen Schutzbunker, sichere Vorräte und Werkzeug und entschlüssele den Zugang zu den tieferen Sektoren.</p>
@@ -378,9 +405,17 @@
         </div>
       </main>
 
-      <!-- TAB 2: EINSTELLUNGEN (Exact BO3 2-Column Split Row + Right Description Style) -->
+      <!-- TAB 2: EINSTELLUNGEN (2-Column Grid + Compact Bottom Description Bar) -->
       <main id="menu-panel-settings" class="bo3-main menu-tab-panel hidden">
         <div class="bo3-settings-col">
+          <div class="bo3-setting-row" data-title="Sprache" data-desc="Wählt die Sprache für Menüs, Terminals und Spielhinweise. Schilder in der Spielwelt bleiben Englisch.">
+            <div class="bo3-set-label">Sprache</div>
+            <div class="bo3-set-value seg-group" id="set-lang">
+              <button class="seg-btn" data-val="en">English</button>
+              <button class="seg-btn" data-val="de">Deutsch</button>
+            </div>
+          </div>
+
           <div class="bo3-setting-row" data-title="Grafik-Auflösung" data-desc="Skaliert die 3D-Render-Auflösung und Grafik-Presets für flüssige Bildraten.">
             <div class="bo3-set-label">Grafik-Qualität</div>
             <div class="bo3-set-value seg-group" id="set-quality">
@@ -557,6 +592,16 @@
             </div>
           </div>
 
+          <div class="bo3-setting-row" data-title="GFX-Profiler" data-desc="Zeigt detaillierte Echtzeit-Grafikdaten (FPS-Verlauf, Draw Calls, Frame-Zeiten und aktive Pässe) oben rechts an.">
+            <div class="bo3-set-label">GFX-Profiler</div>
+            <div class="bo3-set-value">
+              <label class="bo3-toggle">
+                <input type="checkbox" id="set-debug-overlay" />
+                <span class="bo3-toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
           <div class="bo3-setting-row" data-title="Sichtfeld (FOV)" data-desc="Passt das horizontale Sichtfeld der Kamera an.">
             <div class="bo3-set-label">Sichtfeld (FOV)</div>
             <div class="bo3-set-value bo3-range-wrap">
@@ -589,7 +634,6 @@
 
         <div class="bo3-side-col">
           <div class="bo3-desc-box">
-            <div class="bo3-desc-icon"></div>
             <div>
               <h3 id="settings-desc-title">Einstellungen</h3>
               <p id="settings-desc-body">Fahre über eine Option, um Details anzuzeigen.</p>
@@ -607,7 +651,6 @@
         </div>
         <div class="bo3-side-col">
           <div class="bo3-desc-box">
-            <div class="bo3-desc-icon"></div>
             <div>
               <h3>Spiel beenden</h3>
               <p>Der Browser-Tab wird geschlossen. Nicht gespeicherter Fortschritt geht verloren.</p>
